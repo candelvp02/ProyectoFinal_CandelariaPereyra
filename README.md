@@ -40,6 +40,6 @@ Aplicación para organizar tus libros. Permite guardarlos, buscar nuevos en inte
 
 | Biblioteca (oscuro) | Estadísticas (oscuro) |
 |---|---|
-| ![Oscuro](ProyectoFinal_CandelariaPereyra/screenshots/03-biblioteca-oscuro.png) | ![Estadísticas](ProyectoFinal_CandelariaPereyra/screenshots/04-estadisticas-oscuro.png) |
+| ![Oscuro](screenshots/03-biblioteca-oscuro.png) | ![Estadísticas](screenshots/04-estadisticas-oscuro.png) |
 
 ![Gráfico por género](ProyectoFinal_CandelariaPereyra/screenshots/05-estadisticas-barras-oscuro.png)
