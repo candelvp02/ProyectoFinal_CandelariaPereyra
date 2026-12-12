@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:conv="clr-namespace:ProyectoFinal_CandelariaPereyra.Converters"
+             x:Class="ProyectoFinal_CandelariaPereyra.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Tema claro -->
+            <Color x:Key="PrimaryLight">#8B4513</Color>      <!-- Brown -->
+            <Color x:Key="SecondaryLight">#D2691E</Color>    <!-- Chocolate -->
+            <Color x:Key="BackgroundLight">#FAF0E6</Color>   <!-- Linen -->
+            <Color x:Key="SurfaceLight">#FFF8DC</Color>      <!-- Cornsilk -->
+            <Color x:Key="TextLight">#3B2A1A</Color>
+            <Color x:Key="MutedLight">#7A6650</Color>
+            <Color x:Key="BorderLight">#E0CDB0</Color>
+            <Color x:Key="OnPrimaryLight">#FFFFFF</Color>
+            <Color x:Key="ChipLight">#E8D8C0</Color>
+
+            <!-- Tema oscuro -->
+            <Color x:Key="PrimaryDark">#CD853F</Color>       <!-- Peru -->
+            <Color x:Key="SecondaryDark">#DEB887</Color>     <!-- BurlyWood -->
+            <Color x:Key="BackgroundDark">#2C2416</Color>    <!-- Dark Brown -->
+            <Color x:Key="SurfaceDark">#3D3020</Color>       <!-- Dark Surface -->
+            <Color x:Key="TextDark">#F5E9D5</Color>
+            <Color x:Key="MutedDark">#B8A58A</Color>
+            <Color x:Key="BorderDark">#5A4830</Color>
+            <Color x:Key="OnPrimaryDark">#2C2416</Color>
+            <Color x:Key="ChipDark">#4A3B28</Color>
+
+            <Color x:Key="DangerColor">#B3261E</Color>
+            <Color x:Key="StarColor">#E0A100</Color>
+
+            <!-- Colores según el tema -->
+
+            <!-- Convertidores -->
+            <conv:BoolToReadConverter x:Key="BoolToReadConverter" />
+            <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <conv:RatingToStarConverter x:Key="RatingToStarConverter" />
+            <conv:StringNotEmptyConverter x:Key="StringNotEmptyConverter" />
+            <conv:IsNotNullConverter x:Key="IsNotNullConverter" />
+
+            <!-- Estilos base -->
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+            </Style>
+
+            <Style TargetType="ActivityIndicator">
+                <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            </Style>
+
+            <Style TargetType="CheckBox">
+                <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            </Style>
+
+            <Style TargetType="Switch">
+                <Setter Property="OnColor" Value="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}" />
+                <Setter Property="ThumbColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+                <Setter Property="TitleColor" Value="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+            </Style>
+
+            <Style TargetType="Editor">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+                <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+            </Style>
+
+            <Style TargetType="SearchBar">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+                <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}" />
+                <Setter Property="CancelButtonColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Setter Property="BackgroundColor" Value="Transparent" />
+            </Style>
+
+            <!-- Estilos globales -->
+            <!-- Título -->
+            <Style x:Key="TitleStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="28" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+            </Style>
+
+            <!-- Subtítulo -->
+            <Style x:Key="SubtitleStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+            </Style>
+
+            <!-- Texto pequeño -->
+            <Style x:Key="CaptionStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource SecondaryLight}, Dark={StaticResource SecondaryDark}}" />
+            </Style>
+
+            <!-- Tarjeta -->
+            <Style x:Key="CardStyle" TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" />
+                <Setter Property="CornerRadius" Value="14" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Padding" Value="12" />
+                <Setter Property="Margin" Value="12,6" />
+            </Style>
+
+            <!-- Botón principal -->
+            <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="16,10" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <!-- Botón secundario -->
+            <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Setter Property="BorderColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Setter Property="BorderWidth" Value="1.5" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="Padding" Value="16,10" />
+                <Setter Property="MinimumHeightRequest" Value="44" />
+            </Style>
+
+            <!-- Campo de texto -->
+            <Style x:Key="StandardEntryStyle" TargetType="Entry">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+                <Setter Property="PlaceholderColor" Value="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" />
+                <Setter Property="FontSize" Value="15" />
+            </Style>
+
+            <!-- Botón de eliminar -->
+            <Style x:Key="DangerButtonStyle" TargetType="Button" BasedOn="{StaticResource SecondaryButtonStyle}">
+                <Setter Property="TextColor" Value="{StaticResource DangerColor}" />
+                <Setter Property="BorderColor" Value="{StaticResource DangerColor}" />
+            </Style>
+
+            <!-- Filtros -->
+            <Style x:Key="FilterChipStyle" TargetType="Button">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" />
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource ChipLight}, Dark={StaticResource ChipDark}}" />
+                <Setter Property="CornerRadius" Value="18" />
+                <Setter Property="Padding" Value="14,0" />
+                <Setter Property="HeightRequest" Value="36" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+
+            <!-- Botón de icono -->
+            <Style x:Key="IconButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="WidthRequest" Value="42" />
+                <Setter Property="HeightRequest" Value="36" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="FontSize" Value="16" />
+            </Style>
+
+            <!-- Estrellas -->
+            <Style x:Key="StarButtonStyle" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource StarColor}" />
+                <Setter Property="FontSize" Value="32" />
+                <Setter Property="Padding" Value="4,0" />
+                <Setter Property="WidthRequest" Value="52" />
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

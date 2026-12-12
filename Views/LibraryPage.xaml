@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ProyectoFinal_CandelariaPereyra.ViewModels"
+             xmlns:models="clr-namespace:ProyectoFinal_CandelariaPereyra.Models"
+             x:Class="ProyectoFinal_CandelariaPereyra.Views.LibraryPage"
+             x:DataType="vm:LibraryViewModel"
+             x:Name="MainPage"
+             Title="Mi Biblioteca">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="➕ Agregar" Command="{Binding AddBookCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Resumen (propiedades calculadas) -->
+        <Label Grid.Row="0" Text="{Binding SummaryText}" Style="{StaticResource CaptionStyle}"
+               FontSize="14" Margin="16,10,16,0" />
+
+        <!-- Búsqueda local -->
+        <SearchBar Grid.Row="1" Placeholder="Buscar por título o autor..."
+                   Text="{Binding SearchText, Mode=TwoWay}" Margin="6,0" />
+
+        <!-- Filtros -->
+        <ScrollView Grid.Row="2" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Margin="12,0,12,4">
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="Todos" Style="{StaticResource FilterChipStyle}"
+                        Command="{Binding FilterCommand}" CommandParameter="All">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsAllSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Leídos" Style="{StaticResource FilterChipStyle}"
+                        Command="{Binding FilterCommand}" CommandParameter="Read">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsReadSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Pendientes" Style="{StaticResource FilterChipStyle}"
+                        Command="{Binding FilterCommand}" CommandParameter="Unread">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsUnreadSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryLight}, Dark={StaticResource PrimaryDark}}" />
+                            <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Picker Title="Por género ▾" ItemsSource="{Binding Genres}"
+                        SelectedItem="{Binding SelectedGenre, Mode=TwoWay}"
+                        WidthRequest="150" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <!-- Lista -->
+        <RefreshView Grid.Row="3" Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsBusy, Mode=OneWay}">
+            <CollectionView x:Name="BooksList" ItemsSource="{Binding Books}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Book">
+                        <Frame Style="{StaticResource CardStyle}">
+                            <Grid ColumnDefinitions="80,*,Auto" ColumnSpacing="10">
+
+                                <!-- Portada -->
+                                <Grid Grid.Column="0" HeightRequest="110" WidthRequest="80">
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 6"
+                                            BackgroundColor="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}">
+                                        <Label Text="📖" FontSize="30" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Image Source="{Binding CoverUrl}" Aspect="AspectFill" HeightRequest="110"
+                                           IsVisible="{Binding HasCover}" />
+                                </Grid>
+
+                                <!-- Info -->
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" Style="{StaticResource SubtitleStyle}"
+                                           FontSize="17" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Author}" FontSize="14" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Genre}" Style="{StaticResource CaptionStyle}" />
+                                    <Label Text="{Binding IsRead, Converter={StaticResource BoolToReadConverter}}" FontSize="13" />
+                                    <Label Text="{Binding RatingStars}" TextColor="{StaticResource StarColor}" FontSize="13"
+                                           IsVisible="{Binding IsRead}" />
+                                </VerticalStackLayout>
+
+                                <!-- Acciones -->
+                                <VerticalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                                    <Button Text="✏️" Style="{StaticResource IconButtonStyle}"
+                                            Command="{Binding Source={x:Reference MainPage}, Path=BindingContext.ViewDetailsCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Text="{Binding ReadToggleText}" Style="{StaticResource IconButtonStyle}"
+                                            Command="{Binding Source={x:Reference MainPage}, Path=BindingContext.MarkAsReadCommand}"
+                                            CommandParameter="{Binding .}" />
+                                    <Button Text="🗑" Style="{StaticResource IconButtonStyle}"
+                                            Command="{Binding Source={x:Reference MainPage}, Path=BindingContext.DeleteBookCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Spacing="10" Padding="30" VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="📚" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="{Binding Source={x:Reference MainPage}, Path=BindingContext.EmptyTitle}"
+                               Style="{StaticResource SubtitleStyle}" HorizontalOptions="Center" />
+                        <Label Text="{Binding Source={x:Reference MainPage}, Path=BindingContext.EmptyMessage}"
+                               HorizontalTextAlignment="Center" />
+                        <Button Text="Agregar primer libro" Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding Source={x:Reference MainPage}, Path=BindingContext.AddBookCommand}"
+                                IsVisible="{Binding Source={x:Reference MainPage}, Path=BindingContext.IsLibraryEmpty}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading -->
+        <ActivityIndicator Grid.Row="3" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center" VerticalOptions="Start" Margin="0,20,0,0" />
+    </Grid>
+</ContentPage>
+

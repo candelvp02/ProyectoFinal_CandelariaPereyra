@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ProyectoFinal_CandelariaPereyra.ViewModels"
+             xmlns:models="clr-namespace:ProyectoFinal_CandelariaPereyra.Models"
+             x:Class="ProyectoFinal_CandelariaPereyra.Views.SearchPage"
+             x:DataType="vm:SearchViewModel"
+             x:Name="SearchRoot"
+             Title="Buscar Libros">
+    <Grid>
+        <Grid RowDefinitions="Auto,*">
+            <!-- Barra de búsqueda -->
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10" Padding="16,12">
+                <Entry Grid.Column="0" Text="{Binding SearchText}" Placeholder="Título, autor o ISBN..."
+                       ReturnType="Search" ReturnCommand="{Binding SearchCommand}"
+                       Style="{StaticResource StandardEntryStyle}" />
+                <Button Grid.Column="1" Text="🔍 Buscar" Style="{StaticResource PrimaryButtonStyle}"
+                        Command="{Binding SearchCommand}" />
+            </Grid>
+
+            <!-- Resultados -->
+            <CollectionView Grid.Row="1" ItemsSource="{Binding Results}" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:BookSearchResult">
+                        <Frame Style="{StaticResource CardStyle}">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={x:Reference SearchRoot}, Path=BindingContext.SelectResultCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+                            <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+                                <Grid HeightRequest="90" WidthRequest="64">
+                                    <Border StrokeThickness="0" StrokeShape="RoundRectangle 6"
+                                            BackgroundColor="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}">
+                                        <Label Text="📖" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                                    </Border>
+                                    <Image Source="{Binding ThumbnailUrl}" Aspect="AspectFill" />
+                                </Grid>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="3">
+                                    <Label Text="{Binding Title}" Style="{StaticResource SubtitleStyle}" FontSize="16" MaxLines="2" LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Author}" FontSize="14" MaxLines="1" LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="›" FontSize="28" VerticalOptions="Center"
+                                       Style="{StaticResource SubtitleStyle}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="30" Spacing="8" VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label Text="🔎" FontSize="48" HorizontalOptions="Center" />
+                        <Label Text="{Binding Source={x:Reference SearchRoot}, Path=BindingContext.StatusMessage}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </Grid>
+
+        <!-- Panel de detalle: aparece al tocar un resultado -->
+        <Grid IsVisible="{Binding IsDetailVisible}" BackgroundColor="#99000000">
+            <Frame Style="{StaticResource CardStyle}" Margin="16" VerticalOptions="Center" MaximumWidthRequest="560" Padding="0">
+                <Grid RowDefinitions="Auto,Auto" MaximumHeightRequest="620">
+                    <ScrollView Grid.Row="0" MaximumHeightRequest="520">
+                        <VerticalStackLayout Padding="18" Spacing="8">
+                            <Grid ColumnDefinitions="100,*" ColumnSpacing="14">
+                                <Image Source="{Binding SelectedDetail.CoverUrl}" Aspect="AspectFit" HeightRequest="140" WidthRequest="100" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                    <Label Text="{Binding SelectedDetail.Title}" Style="{StaticResource SubtitleStyle}" />
+                                    <Label Text="{Binding SelectedDetail.Author}" />
+                                    <Label Text="{Binding SelectedDetail.PublishedYear, StringFormat='Año: {0}'}" Style="{StaticResource CaptionStyle}" />
+                                    <Label Text="{Binding SelectedDetail.PageCount, StringFormat='Páginas: {0}'}" Style="{StaticResource CaptionStyle}" />
+                                    <Label Text="{Binding SelectedDetail.ISBN, StringFormat='ISBN: {0}'}" Style="{StaticResource CaptionStyle}" />
+                                    <Label Text="{Binding SelectedDetail.CategoriesText}" Style="{StaticResource CaptionStyle}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                            <Label Text="{Binding SelectedDetail.Description}" FontSize="14" />
+                        </VerticalStackLayout>
+                    </ScrollView>
+                    <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" Padding="16">
+                        <Button Grid.Column="0" Text="Cerrar" Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{Binding CloseDetailCommand}" />
+                        <Button Grid.Column="1" Text="➕ Agregar a mi biblioteca" Style="{StaticResource PrimaryButtonStyle}"
+                                Command="{Binding AddToLibraryCommand}" />
+                    </Grid>
+                </Grid>
+            </Frame>
+        </Grid>
+
+        <!-- Loading -->
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center" VerticalOptions="Center" HeightRequest="48" WidthRequest="48" />
+    </Grid>
+</ContentPage>

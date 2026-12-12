@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ProyectoFinal_CandelariaPereyra.ViewModels"
+             x:Class="ProyectoFinal_CandelariaPereyra.Views.StatisticsPage"
+             x:DataType="vm:StatisticsViewModel"
+             Title="Estadísticas">
+    <Grid>
+        <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsBusy, Mode=OneWay}">
+            <ScrollView>
+                <VerticalStackLayout Padding="16" Spacing="10">
+                    <Label Text="Estadísticas de lectura" Style="{StaticResource TitleStyle}" FontSize="24" />
+                    <Label Text="{Binding Summary}" Style="{StaticResource CaptionStyle}" FontSize="13" />
+
+                    <Frame Style="{StaticResource CardStyle}" Margin="0" Padding="8">
+                        <GraphicsView x:Name="ChartView"
+                                      Drawable="{Binding Drawable}"
+                                      HeightRequest="{Binding ChartHeight}"
+                                      HorizontalOptions="Fill" />
+                    </Frame>
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
